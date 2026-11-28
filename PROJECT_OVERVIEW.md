@@ -1,4 +1,4 @@
-# 📘 Technical Architecture & Project Overview
+# Technical Architecture & Project Overview
 
 This document provides a comprehensive architectural reference for developers and automated agents working on the **Job Application Pipeline**.
 

@@ -1,4 +1,4 @@
-# 🤖 Agent Guide — Job Application Pipeline
+# Agent Guide — Job Application Pipeline
 
 > **READ THIS FIRST.** This file is the authoritative instruction set for any AI agent (Antigravity, Claude, GPT-4, Gemini, etc.) working on this repository. Every rule here is backed by a reason. Do not skip sections.
 

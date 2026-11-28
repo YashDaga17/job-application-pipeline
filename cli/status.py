@@ -44,7 +44,7 @@ def main(full: bool, run_check: bool) -> None:
     config = load_config()
 
     console.print()
-    console.print("[bold cyan]📊 Pipeline Status[/bold cyan]")
+    console.print("[bold cyan] Pipeline Status[/bold cyan]")
     console.print()
 
     # Config summary

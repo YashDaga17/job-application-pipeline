@@ -1,20 +1,20 @@
-# 🚀 Job Application Pipeline
+# Job Application Pipeline
 
 A **privacy-first, AI-powered job discovery, matching, and automated application platform**. Upload your resume PDF, discover fresh roles tailored to your experience, score fit locally using your own API keys, and let the browser agent apply in the background — while keeping any blocked or incomplete applications open in dedicated Chrome tabs for quick manual completion.
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-- **📄 Resume-First Onboarding**: Upload or import any PDF resume (`cli.profile import` or `POST /api/resume/upload`). Extracts your name, contact details, education, experience, and skills into an isolated per-user profile (`UserStore`).
-- **🎯 Semantic Resume-to-JD Matching**: Scores job descriptions against your resume (`POST /api/match`), explaining matching skills, missing skills, and an `apply` / `stretch` / `skip` recommendation.
-- **🔍 Experience-Constrained Discovery**: Searches ATS boards (Lever, Greenhouse, Ashby, Workable, Workday, Wellfound, Naukri, Cutshort) via Tavily while filtering out senior/irrelevant roles.
-- **⚡ High-Speed Browser Automation**: Playwright + dedicated Chrome profile (`~/.job_pipeline_chrome_data`), single-pass JS DOM batch filling, asset/tracker blocking, and stall detection.
-- **🗂️ Batch Lifecycle & Kept-Open Tabs**: Tracks every application batch in SQLite (`BatchManager`). If an application hits a CAPTCHA, login wall, or custom question, the tab stays open in Chrome so you can finish it manually and mark it complete.
-- **🧠 Self-Learning Answer Memory**: Permanently memorizes answers to custom screening questions via CLI (`cli.learn`) or the Web Dashboard.
-- **🖥️ Real-Time Web Dashboard**: FastAPI + Dark Mode UI on `http://127.0.0.1:5173` with Excel/CSV upload, drag-and-drop queue prioritization, and `.xlsx` export.
-- **🔔 Desktop & Webhook Notifications**: Native OS notifications (macOS, Linux, Windows) and optional Slack/Discord webhooks when a batch finishes.
-- **🛡️ Strict Privacy & Security Guardrails**:
+- ** Resume-First Onboarding**: Upload or import any PDF resume (`cli.profile import` or `POST /api/resume/upload`). Extracts your name, contact details, education, experience, and skills into an isolated per-user profile (`UserStore`).
+- ** Semantic Resume-to-JD Matching**: Scores job descriptions against your resume (`POST /api/match`), explaining matching skills, missing skills, and an `apply` / `stretch` / `skip` recommendation.
+- ** Experience-Constrained Discovery**: Searches ATS boards (Lever, Greenhouse, Ashby, Workable, Workday, Wellfound, Naukri, Cutshort) via Tavily while filtering out senior/irrelevant roles.
+- ** High-Speed Browser Automation**: Playwright + dedicated Chrome profile (`~/.job_pipeline_chrome_data`), single-pass JS DOM batch filling, asset/tracker blocking, and stall detection.
+- ** Batch Lifecycle & Kept-Open Tabs**: Tracks every application batch in SQLite (`BatchManager`). If an application hits a CAPTCHA, login wall, or custom question, the tab stays open in Chrome so you can finish it manually and mark it complete.
+- ** Self-Learning Answer Memory**: Permanently memorizes answers to custom screening questions via CLI (`cli.learn`) or the Web Dashboard.
+- ** Real-Time Web Dashboard**: FastAPI + Dark Mode UI on `http://127.0.0.1:5173` with Excel/CSV upload, drag-and-drop queue prioritization, and `.xlsx` export.
+- ** Desktop & Webhook Notifications**: Native OS notifications (macOS, Linux, Windows) and optional Slack/Discord webhooks when a batch finishes.
+- ** Strict Privacy & Security Guardrails**:
   - Runs 100% locally with **your own API keys** — resumes, profiles, and history never leave your machine except masked prompts to your configured LLM.
   - Refuses to auto-fill financial or national ID fields (`__SENSITIVE__` sentinel).
   - Masks PII (`email`, `phone`) before AI calls.
@@ -22,7 +22,7 @@ A **privacy-first, AI-powered job discovery, matching, and automated application
 
 ---
 
-## 📦 Prerequisites
+## Prerequisites
 
 - **OS**: macOS, Linux, or Windows
 - **Python**: `3.11+`
@@ -34,7 +34,7 @@ A **privacy-first, AI-powered job discovery, matching, and automated application
 
 ---
 
-## 🛠️ Step-by-Step Setup
+## Step-by-Step Setup
 
 ### 1. Clone & Create Virtual Environment
 
@@ -89,7 +89,7 @@ Run the 22-point diagnostic suite before your first run:
 
 ---
 
-## 📋 Step-by-Step Usage Guide (Resume → Apply)
+## Step-by-Step Usage Guide (Resume → Apply)
 
 ### Step 1: Import Your Resume PDF
 
@@ -146,7 +146,7 @@ Or run **Discover → Normalize → Apply** in a single command:
 
 ---
 
-## 🖥️ Web Dashboard Guide (`http://127.0.0.1:5173`)
+## Web Dashboard Guide (`http://127.0.0.1:5173`)
 
 Start the dashboard server:
 
@@ -180,7 +180,7 @@ Open `http://127.0.0.1:5173` in your browser.
 
 ---
 
-## 🕹️ CLI Quick Reference
+## CLI Quick Reference
 
 | Command | Description |
 |---|---|
@@ -197,7 +197,7 @@ Open `http://127.0.0.1:5173` in your browser.
 
 ---
 
-## 🧪 Testing
+## Testing
 
 Run the full unit and integration test suite (77 tests):
 
@@ -207,6 +207,6 @@ Run the full unit and integration test suite (77 tests):
 
 ---
 
-## 📄 License
+## License
 
 MIT License. See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture details and how to add new ATS platform adapters.

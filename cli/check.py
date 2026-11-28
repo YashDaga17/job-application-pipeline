@@ -483,12 +483,12 @@ def main(live_sessions: bool, do_clean_queues: bool) -> None:
 
     console.print()
     console.print("[bold cyan]══════════════════════════════════════════════════════════════[/bold cyan]")
-    console.print("[bold cyan]       🩺 Job Application Pipeline System Check                [/bold cyan]")
+    console.print("[bold cyan] Job Application Pipeline System Check [/bold cyan]")
     console.print("[bold cyan]══════════════════════════════════════════════════════════════[/bold cyan]")
     console.print()
 
     if do_clean_queues:
-        console.print("[yellow]🧹 Cleaning queues: removing LinkedIn and directory URLs...[/yellow]")
+        console.print("[yellow] Cleaning queues: removing LinkedIn and directory URLs...[/yellow]")
         clean_res = clean_queues(config)
         console.print(f"  • Removed {clean_res.get('raw_cleaned', 0)} invalid URLs from raw_jobs.csv")
         console.print(f"  • Re-normalized queues: [green]{clean_res.get('final_ready', 0)} clean jobs in ready queue[/green]")

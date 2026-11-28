@@ -1,4 +1,4 @@
-# 🧠 Agent Memory & Operational Reference
+# Agent Memory & Operational Reference
 
 This document serves as the authoritative operational manual for AI coding agents and human developers working on the **Job Application Pipeline**.
 

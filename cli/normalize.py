@@ -50,13 +50,13 @@ def main(
     max_j = max_jobs or config.pipeline.max_deduped_jobs
     ready_l = ready_limit or config.pipeline.ready_queue_limit
 
-    console.print("\n[bold cyan]⚙ Job Normalization Pipeline[/bold cyan]")
+    console.print("\n[bold cyan] Job Normalization Pipeline[/bold cyan]")
     console.print(f"  Input:      {inp}")
     console.print(f"  Output:     {out}")
     console.print(f"  Tracker:    {trk}")
     console.print(f"  Batch size: {batch_size}")
     console.print(f"  Max jobs:   {max_j}")
-    console.print(f"  Location:   {'🇮🇳 India / India-Remote only' if india_only else '🌍 All locations'}")
+    console.print(f"Location: {' India / India-Remote only' if india_only else ' All locations'}")
     console.print(f"  AI scoring: {'✓ ' + config.ai.scoring_model if use_ai_scoring and config.ai.has_gemini else '✗ deterministic only'}")
     console.print()
 

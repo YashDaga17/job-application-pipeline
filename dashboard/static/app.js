@@ -74,7 +74,7 @@ async function triggerDiscoveryUI() {
     const text = document.getElementById('discoverBtnText');
 
     if (btn) btn.disabled = true;
-    if (icon) icon.textContent = '⏳';
+    if (icon) icon.textContent = '';
     if (text) text.textContent = `Discovering (${minExp}-${maxExp} YOE)...`;
 
     try {
@@ -89,10 +89,10 @@ async function triggerDiscoveryUI() {
         alert(`✓ ${data.message}`);
         await refreshAll();
     } catch (err) {
-        alert(`❌ Discovery error: ${err.message}`);
+        alert(` Discovery error: ${err.message}`);
     } finally {
         if (btn) btn.disabled = false;
-        if (icon) icon.textContent = '🔍';
+        if (icon) icon.textContent = '';
         if (text) text.textContent = `Discover ${minExp}-${maxExp} YOE Jobs`;
     }
 }
@@ -430,11 +430,11 @@ function renderJobsTable(jobs) {
             : '-';
         const removeBtn = `<button class="btn btn-outline btn-small btn-danger" data-payload="${payload}" onclick="removeJobFromButton(this)">Remove</button>`;
 
-        let prioBadge = `<span class="badge badge-neutral" style="cursor:pointer" data-payload="${payload}" data-priority="${priority}" onclick="toggleJobPriority(this)">⚡ Med</span>`;
+        let prioBadge = `<span class="badge badge-neutral" style="cursor:pointer" data-payload="${payload}" data-priority="${priority}" onclick="toggleJobPriority(this)"> Med</span>`;
         if (priority === 'high') {
-            prioBadge = `<span class="badge badge-error" style="cursor:pointer" data-payload="${payload}" data-priority="${priority}" onclick="toggleJobPriority(this)">🔥 High</span>`;
+            prioBadge = `<span class="badge badge-error" style="cursor:pointer" data-payload="${payload}" data-priority="${priority}" onclick="toggleJobPriority(this)"> High</span>`;
         } else if (priority === 'low') {
-            prioBadge = `<span class="badge badge-warning" style="cursor:pointer" data-payload="${payload}" data-priority="${priority}" onclick="toggleJobPriority(this)">💤 Low</span>`;
+            prioBadge = `<span class="badge badge-warning" style="cursor:pointer" data-payload="${payload}" data-priority="${priority}" onclick="toggleJobPriority(this)"> Low</span>`;
         }
 
         html += `<tr draggable="true" data-url="${escapeHTML(job.url || '')}" ondragstart="onJobDragStart(event)" ondragover="onJobDragOver(event)" ondrop="onJobDrop(event)">
@@ -625,7 +625,7 @@ function renderLearnedAnswers(answers) {
                         Q: ${qEscaped}
                     </div>
                     <button class="btn btn-outline" onclick="handleDeleteAnswer('${encodeURIComponent(item.question)}')" style="padding: 4px 10px; font-size: 12px; color: #ef4444; border-color: rgba(239, 68, 68, 0.4); cursor: pointer;">
-                        🗑️ Delete
+                         Delete
                     </button>
                 </div>
                 <div style="font-size: 13px; color: #34d399; background: rgba(16, 185, 129, 0.1); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #10b981; line-height: 1.4; white-space: pre-wrap;">

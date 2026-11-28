@@ -40,7 +40,7 @@ def main(
             **{**config.pipeline.__dict__, "discovery_target": target}
         )
 
-    console.print("\n[bold cyan]🔍 Job Discovery[/bold cyan]")
+    console.print("\n[bold cyan] Job Discovery[/bold cyan]")
     console.print(f"  Target:     {config.pipeline.discovery_target} jobs")
     console.print(f"  Experience: {min_exp}-{max_exp} YOE (Years of Experience)")
     console.print(f"  Tavily:     {'✓' if config.ai.has_tavily else '✗ not configured'}")

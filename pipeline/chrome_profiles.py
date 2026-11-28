@@ -83,7 +83,7 @@ class ChromeProfile:
     has_avatar: bool = False
 
     def __str__(self) -> str:
-        avatar = " 🖼" if self.has_avatar else ""
+        avatar = " " if self.has_avatar else ""
         return f"{self.name} ({self.email}){avatar} → {self.profile_dir}"
 
 
@@ -315,7 +315,7 @@ if __name__ == "__main__":
     # Quick test: python -m pipeline.chrome_profiles
     logging.basicConfig(level=logging.DEBUG)
 
-    print("🔍 Scanning Chrome profiles...\n")
+    print(" Scanning Chrome profiles...\n")
     profiles = scan_profiles()
 
     if not profiles:

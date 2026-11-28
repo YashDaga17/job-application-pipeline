@@ -1,4 +1,4 @@
-# 📝 Technical Release Notes & Changelog
+# Technical Release Notes & Changelog
 
 **Release Date**: August 2026  
 **Status**: Stable, Production-Ready  
@@ -6,7 +6,7 @@
 
 ---
 
-## 🚀 Key Improvements & Architectural Upgrades
+## Key Improvements & Architectural Upgrades
 
 ### 1. High-Speed Single-Pass JS DOM Batch Filler (`pipeline/browser.py`)
 - **Direct Chrome Engine Execution**: Form filling executes directly inside the browser using a client-side JavaScript injection (`_fast_batch_fill_js`) executed via `page.evaluate()`.
@@ -63,7 +63,7 @@
 
 ---
 
-## 🧪 Test Suite Status
+## Test Suite Status
 
 ```bash
 ./venv/bin/python -m unittest discover -s tests

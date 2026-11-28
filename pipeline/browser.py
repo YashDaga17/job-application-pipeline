@@ -342,7 +342,7 @@ class BrowserAutomation:
             page = preloaded_page
             existing_pages = set(self._context.pages)
             self._job_baseline_pages = existing_pages - {page}
-            rlog.phase("PIPELINE", f"⚡ Using pre-loaded background tab for: {job.title} at {job.company}")
+            rlog.phase("PIPELINE", f"Using pre-loaded background tab for: {job.title} at {job.company}")
         else:
             existing_pages = set(self._context.pages)
             pages = [p for p in self._context.pages if not self._page_is_closed(p)]
