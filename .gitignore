@@ -1,0 +1,60 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+*.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Playwright
+playwright-report/
+test-results/
+screenshots/
+
+# Pipeline artifacts (keep templates, ignore generated)
+job_pipeline/pipeline.db*
+job_pipeline/users/
+job_pipeline/raw_jobs.csv
+job_pipeline/deduped_jobs.csv
+job_pipeline/*.md
+job_pipeline/results/*.md
+job_pipeline/results/screenshots/
+!job_pipeline/results/.gitkeep
+job_pipeline/batches/*.md
+!job_pipeline/batches/.gitkeep
+
+# Personal data (PII) - never commit
+job_materials/profile_details.md
+job_materials/Yash_Daga_Resume.pdf
+job_materials/application_tracker.md
+job_materials/cover_letter.md
+
+# Logs
+*.log
+logs/
+

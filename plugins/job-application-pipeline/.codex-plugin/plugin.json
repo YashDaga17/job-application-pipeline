@@ -1,0 +1,26 @@
+{
+  "name": "job-application-pipeline",
+  "version": "0.2.0",
+  "description": "Discover, dedupe, score, queue, and coordinate low-credit job applications from multiple sources.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Job Application Pipeline",
+    "shortDescription": "Find, dedupe, queue, and apply to jobs with low browser usage.",
+    "longDescription": "Job Application Pipeline helps Codex discover 150-300 daily job opportunities from sources such as Tavily, company ATS pages, Wellfound, Cutshort, Naukri, Instahyre, Glassdoor, Indeed, and public career pages; dedupe and rank them; queue viable jobs; and coordinate low-credit application runs with shared tracking.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [
+      "web-search",
+      "browser-automation",
+      "job-application-tracking"
+    ],
+    "defaultPrompt": [
+      "Build a low-credit daily job pipeline for my target roles.",
+      "Create a deduped ready-to-apply queue from current leads.",
+      "Run a capped application wave and update tracker."
+    ]
+  }
+}

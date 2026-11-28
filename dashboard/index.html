@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Pipeline - Dashboard</title>
+    <meta name="description" content="AI-powered job application pipeline dashboard for Yash Daga">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=200">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-text">Job Pipeline</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-item" data-view="applications" onclick="switchView('applications')">
+                <span>Applications</span>
+            </a>
+            <a class="nav-item" data-view="jobs" onclick="switchView('jobs')">
+                <span>Job Listings</span>
+            </a>
+            <a class="nav-item" data-view="upload" onclick="switchView('upload')">
+                <span>Upload & Import</span>
+            </a>
+            <a class="nav-item" data-view="answers" onclick="switchView('answers')">
+                <span>Answer Memory</span>
+            </a>
+            <a class="nav-item" data-view="config" onclick="switchView('config')">
+                <span>Configuration</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="model-badge">
+                <span class="model-dot" id="aiDot"></span>
+                <span id="aiModelLabel">Loading...</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <!-- Dashboard View -->
+        <section class="view active" id="view-dashboard">
+            <header class="view-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Pipeline overview and statistics</p>
+                </div>
+                <div class="header-actions">
+                    <span class="live-sync-badge"><span class="pulse-dot"></span> Live Sync (5s)</span>
+                    <a href="/api/export" download class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                        📥 Export to Excel (.xlsx)
+                    </a>
+                    <button class="btn btn-outline" onclick="refreshAll()">
+                        Refresh Now
+                    </button>
+                </div>
+            </header>
+
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card stat-submitted">
+                    <div class="stat-value" id="statSubmitted">-</div>
+                    <div class="stat-label">Submitted</div>
+                </div>
+                <div class="stat-card stat-blocked">
+                    <div class="stat-value" id="statBlocked">-</div>
+                    <div class="stat-label">Blocked/Skipped</div>
+                </div>
+                <div class="stat-card stat-queue">
+                    <div class="stat-value" id="statQueue">-</div>
+                    <div class="stat-label">Ready Queue</div>
+                </div>
+                <div class="stat-card stat-deduped">
+                    <div class="stat-value" id="statDeduped">-</div>
+                    <div class="stat-label">Deduped Jobs</div>
+                </div>
+            </div>
+
+            <!-- Job Discovery & Experience Controls -->
+            <div class="card" style="margin-bottom: 24px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                    <div>
+                        <h3 style="margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px; font-size: 16px;">
+                            <span>🔍 Discover Fresh Jobs</span>
+                            <span style="background: rgba(99, 102, 241, 0.15); color: #818cf8; font-size: 11px; padding: 2px 8px; border-radius: 12px; border: 1px solid rgba(99, 102, 241, 0.3);">🇮🇳 India / Remote</span>
+                        </h3>
+                        <p style="margin: 0; color: var(--text-muted); font-size: 13px;">Fetch & queue fresh job postings constrained strictly to your experience level</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <label style="font-size: 13px; color: var(--text-muted); font-weight: 500;">Experience Constraint:</label>
+                        <select id="discoveryExpSelect" style="padding: 8px 12px; font-size: 13px; background: var(--bg-tertiary, #1e293b); color: var(--text-main, #f8fafc); border: 1px solid var(--border-color, #334155); border-radius: 6px; cursor: pointer;">
+                            <option value="1-3" selected>🎯 1 - 3 Years Experience (Recommended)</option>
+                            <option value="0-2">🌱 0 - 2 Years Experience (Junior / Entry)</option>
+                            <option value="2-4">⚡ 2 - 4 Years Experience (SDE-2 / Mid)</option>
+                        </select>
+                        <button class="btn btn-primary" id="discoverBtn" onclick="triggerDiscoveryUI()" style="display: flex; align-items: center; gap: 6px; padding: 8px 16px;">
+                            <span id="discoverBtnIcon">🔍</span> <span id="discoverBtnText">Discover 1-3 YOE Jobs</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Applications -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Recent Applications</h2>
+                    <a class="link" onclick="switchView('applications')">View all</a>
+                </div>
+                <div class="table-container" id="recentAppsTable">
+                    <div class="loading">Loading...</div>
+                </div>
+            </div>
+
+            <!-- Pipeline Config Status -->
+            <div class="config-cards" id="configCards">
+                <div class="mini-card">
+                    <div class="mini-label">Gemini</div>
+                    <div class="mini-value" id="cfgGemini">...</div>
+                </div>
+                <div class="mini-card">
+                    <div class="mini-label">OpenAI</div>
+                    <div class="mini-value" id="cfgOpenAI">...</div>
+                </div>
+                <div class="mini-card">
+                    <div class="mini-label">Tavily</div>
+                    <div class="mini-value" id="cfgTavily">...</div>
+                </div>
+                <div class="mini-card">
+                    <div class="mini-label">Chrome</div>
+                    <div class="mini-value" id="cfgChrome">...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Applications View -->
+        <section class="view" id="view-applications">
+            <header class="view-header">
+                <div>
+                    <h1>Applications</h1>
+                    <p class="subtitle">Track submitted, blocked, and skipped applications</p>
+                </div>
+                <div class="header-actions">
+                    <div class="filter-group">
+                        <button class="filter-btn active" onclick="filterApps('all', this)">All</button>
+                        <button class="filter-btn" onclick="filterApps('submitted', this)">Submitted</button>
+                        <button class="filter-btn" onclick="filterApps('blocked', this)">Blocked</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="card">
+                <div class="table-container" id="allAppsTable">
+                    <div class="loading">Loading...</div>
+                </div>
+            </div>
+
+            <!-- Batch Notes -->
+            <div class="card" id="batchNotesCard" style="display:none;">
+                <div class="card-header">
+                    <h2>Batch Notes</h2>
+                </div>
+                <div id="batchNotes"></div>
+            </div>
+        </section>
+
+        <!-- Jobs View -->
+        <section class="view" id="view-jobs">
+            <header class="view-header">
+                <div>
+                    <h1>Job Listings</h1>
+                    <p class="subtitle">Browse discovered and processed job listings</p>
+                </div>
+            </header>
+
+            <div class="card">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="text" id="jobSearch" placeholder="Search company, title, location..." oninput="debounceJobSearch()">
+                    </div>
+                    <div class="filter-group">
+                        <button class="filter-btn active" onclick="filterJobs('deduped', this)">Deduped</button>
+                        <button class="filter-btn" onclick="filterJobs('raw', this)">Raw</button>
+                        <button class="filter-btn" onclick="filterJobs('queue', this)">Ready Queue</button>
+                    </div>
+                    <div class="score-filter">
+                        <label>Min Score:</label>
+                        <input type="range" id="minScore" min="0" max="100" value="0" oninput="updateScoreLabel(); debounceJobSearch()">
+                        <span id="scoreLabel">0</span>
+                    </div>
+                </div>
+
+                <div class="table-container" id="jobsTable">
+                    <div class="loading">Loading...</div>
+                </div>
+
+                <div class="table-footer" id="jobsFooter"></div>
+            </div>
+        </section>
+
+        <!-- Upload View -->
+        <section class="view" id="view-upload">
+            <header class="view-header">
+                <div>
+                    <h1>Upload & Import</h1>
+                    <p class="subtitle">Import jobs from Excel or CSV files, then run the pipeline</p>
+                </div>
+            </header>
+
+            <div class="upload-area">
+                <div class="upload-dropzone" id="dropzone"
+                     ondragover="handleDragOver(event)"
+                     ondragleave="handleDragLeave(event)"
+                     ondrop="handleDrop(event)">
+                    <h3>Drop your Excel or CSV file here</h3>
+                    <p>Supports .xlsx, .xls, and .csv files</p>
+                    <p class="upload-hint">Required column: <code>url</code> (or <code>link</code>)</p>
+                    <p class="upload-hint">Optional columns: <code>company</code>, <code>title</code>, <code>location</code>, <code>platform</code>, <code>notes</code></p>
+                    <div class="upload-divider"><span>or</span></div>
+                    <label class="btn btn-primary" for="fileInput">
+                        Choose file
+                    </label>
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" onchange="handleFileSelect(event)" style="display:none">
+                </div>
+
+                <!-- Upload result -->
+                <div class="upload-result" id="uploadResult" style="display:none;">
+                    <div class="result-header" id="uploadResultHeader"></div>
+                    <div class="result-body" id="uploadResultBody"></div>
+                </div>
+
+                <!-- Actions after upload -->
+                <div class="upload-actions" id="uploadActions" style="display:none;">
+                    <button class="btn btn-primary btn-large" onclick="runNormalize()">
+                        Run Normalize & Score Pipeline
+                    </button>
+                    <p class="action-hint">This will deduplicate, score (with AI if configured), and create the ready queue.</p>
+                </div>
+
+                <!-- Normalize result -->
+                <div class="upload-result" id="normalizeResult" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- Answer Memory View -->
+        <section class="view" id="view-answers">
+            <header class="view-header">
+                <div>
+                    <h1>Answer Memory & Self-Learning</h1>
+                    <p class="subtitle">View, edit, and add screening answers that the automation remembers across all jobs</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="loadLearnedAnswers()">
+                        🔄 Refresh Answers
+                    </button>
+                </div>
+            </header>
+
+            <!-- Add New Answer Card -->
+            <div class="card" style="margin-bottom: 24px; padding: 22px;">
+                <h3 style="margin: 0 0 8px 0; font-size: 16px; color: var(--text-main); display: flex; align-items: center; gap: 8px;">
+                    <span>🧠 Memorize New Screening Answer</span>
+                </h3>
+                <p style="margin: 0 0 16px 0; color: var(--text-muted); font-size: 13px;">Save custom answers to company screening questions. The bot will automatically populate matching questions in future runs.</p>
+
+                <form id="addAnswerForm" onsubmit="handleMemorizeAnswer(event)" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div style="grid-column: 1 / -1;">
+                        <label style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-muted);">Question / Form Label:</label>
+                        <input type="text" id="newAnswerQuestion" required placeholder="e.g., Are you comfortable with GraphQL / Apollo Client?" style="width: 100%; padding: 10px 14px; font-size: 13px; background: var(--bg-tertiary, #1e293b); color: var(--text-main, #f8fafc); border: 1px solid var(--border-color, #334155); border-radius: 8px; box-sizing: border-box;">
+                    </div>
+                    <div style="grid-column: 1 / -1;">
+                        <label style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-muted);">Your Confirmed Answer:</label>
+                        <textarea id="newAnswerText" required rows="3" placeholder="e.g., Yes, 1.3+ years experience building GraphQL schemas and Apollo Client queries." style="width: 100%; padding: 10px 14px; font-size: 13px; background: var(--bg-tertiary, #1e293b); color: var(--text-main, #f8fafc); border: 1px solid var(--border-color, #334155); border-radius: 8px; box-sizing: border-box; resize: vertical;"></textarea>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-muted);">Optional Field Key / Slug:</label>
+                        <input type="text" id="newAnswerKey" placeholder="e.g., graphql_exp" style="width: 100%; padding: 10px 14px; font-size: 13px; background: var(--bg-tertiary, #1e293b); color: var(--text-main, #f8fafc); border: 1px solid var(--border-color, #334155); border-radius: 8px; box-sizing: border-box;">
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button type="submit" class="btn btn-primary" id="saveAnswerBtn" style="width: 100%; padding: 10px 16px; justify-content: center;">
+                            💾 Save & Memorize
+                        </button>
+                    </div>
+                </form>
+                <div id="answerFormFeedback" style="margin-top: 12px; font-size: 13px; display: none;"></div>
+            </div>
+
+            <!-- Learned Answers Repository -->
+            <div class="card" style="padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h3 style="margin: 0; font-size: 16px;">Memorized Answers Repository</h3>
+                        <span id="learnedAnswersCount" style="font-size: 12px; color: var(--text-muted);">0 answers recorded</span>
+                    </div>
+                    <input type="text" id="answersSearchInput" placeholder="🔍 Search memorized answers..." oninput="filterLearnedAnswers()" style="padding: 8px 14px; font-size: 13px; background: var(--bg-tertiary, #1e293b); color: var(--text-main, #f8fafc); border: 1px solid var(--border-color, #334155); border-radius: 6px; width: 240px;">
+                </div>
+
+                <div id="answersListContainer">
+                    <div class="loading">Loading memorized answers...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Config View -->
+        <section class="view" id="view-config">
+            <header class="view-header">
+                <div>
+                    <h1>Configuration</h1>
+                    <p class="subtitle">Current pipeline settings and API status</p>
+                </div>
+            </header>
+
+            <div class="config-grid" id="configGrid">
+                <div class="loading">Loading configuration...</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js?v=200"></script>
+</body>
+</html>

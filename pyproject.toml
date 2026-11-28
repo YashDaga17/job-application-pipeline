@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "job-application-pipeline"
+version = "1.0.0"
+description = "Agentic job application pipeline with AI-powered discovery, scoring, and browser automation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Yash Daga", email = "dagayash7@gmail.com" },
+]
+
+dependencies = [
+    # AI Providers
+    "google-genai>=1.0.0",
+    "openai>=1.30.0",
+
+    # Job Discovery
+    "tavily-python>=0.5.0",
+
+    # Browser Automation
+    "playwright>=1.45.0",
+
+    # Data & Validation
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+
+    # HTTP
+    "httpx>=0.27.0",
+
+    # Environment
+    "python-dotenv>=1.0.0",
+    "keyring>=25.0.0",
+
+    # CLI & Output
+    "rich>=13.7.0",
+    "click>=8.1.0",
+
+    # Utilities
+    "thefuzz[speedup]>=0.22.0",  # fuzzy string matching for dedupe
+
+    # Web Dashboard
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "jinja2>=3.1.0",
+    "python-multipart>=0.0.9",
+    "openpyxl>=3.1.0",
+]
+
+[project.optional-dependencies]
+pdf = [
+    "pdfplumber>=0.11.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+job-discover = "cli.discover:main"
+job-normalize = "cli.normalize:main"
+job-apply = "cli.apply:main"
+job-daily = "cli.run_daily:main"
+job-status = "cli.status:main"
+job-profile = "cli.profile:cli"
+job-dashboard = "dashboard.app:start_dashboard"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pipeline", "cli", "dashboard"]
